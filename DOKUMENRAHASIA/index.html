@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>for nanaad 💌</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(to bottom, #0f0f0f, #1d1d1d);
+      overflow:hidden;
+      color:white;
+    }
+
+    .stars{
+      position:absolute;
+      width:100%;
+      height:100%;
+      z-index:-1;
+    }
+
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      opacity:0.5;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle{
+      0%,100%{
+        opacity:0.2;
+      }
+      50%{
+        opacity:1;
+      }
+    }
+
+    .container{
+      text-align:center;
+    }
+
+    .instruction{
+      margin-bottom:20px;
+      letter-spacing:2px;
+      color:#d8d8d8;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink{
+      0%,100%{
+        opacity:0.4;
+      }
+      50%{
+        opacity:1;
+      }
+    }
+
+    .envelope{
+      position:relative;
+      width:340px;
+      height:230px;
+      background:#f5e6d3;
+      border-radius:12px;
+      cursor:pointer;
+      transition:1s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+      margin:auto;
+    }
+
+    .envelope::before{
+      content:'';
+      position:absolute;
+      width:0;
+      height:0;
+      border-left:170px solid transparent;
+      border-right:170px solid transparent;
+      border-top:115px solid #e4d2bc;
+      top:0;
+      left:0;
+      transform-origin:top;
+      transition:1s;
+      z-index:3;
+    }
+
+    .letter{
+      position:absolute;
+      background:white;
+      width:90%;
+      height:90%;
+      top:5%;
+      left:5%;
+      border-radius:12px;
+      padding:25px;
+      overflow-y:auto;
+      color:black;
+      text-align:left;
+      line-height:1.8;
+      transform:translateY(100px);
+      opacity:0;
+      transition:1s;
+      z-index:1;
+    }
+
+    .letter h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#111;
+    }
+
+    .open::before{
+      transform:rotateX(180deg);
+    }
+
+    .open .letter{
+      transform:translateY(-130px);
+      opacity:1;
+    }
+
+    .music-text{
+      position:absolute;
+      bottom:20px;
+      font-size:0.9rem;
+      color:#bdbdbd;
+      letter-spacing:1px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <!-- GANTI link mp3 kalau mau -->
+  <audio id="bg-music" loop>
+  <source src="you-give-me-something.mp3" type="audio/mp3">
+</audio>
+
+  <!-- STARS -->
+  <div class="stars"></div>
+
+  <div class="container">
+
+    <div class="instruction">
+      click suratnya 💌
+    </div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+
+      <div class="letter">
+
+        <h1>HALOOO NANAAAD 💌</h1>
+
+        <p>
+          kooo kamuu hebaat bangeet sihh naad? <br><br>
+
+          kerenn bangeet loo kamuu bisaa bertahan walaau lagii di terpaa banyaak obstacle 
+          akuu yakin gaa mudah untuk jadi diri kamu yang sekaraang.
+          <br><br>
+
+          akuu kayanyaa gabisaa apa apaa sihh selain semangatinn amaa doainn,
+          semogaa jalan kedepannya makinn luruss dan gaa berliku likuu yaa,
+          dann semogaa kamuu selaluu kuaat dengan apapun cobaan yang bakaal kamuu hadapin.
+          <br><br>
+
+          if u need something just hmu anytime yaaak,
+          dont worry boutt bothering mee
+          (cause im happy to get bothered by you 🫣)
+          <br><br>
+
+          andd sorry if akuu sedikit annoying sometimes
+          (dan malah annoy you )
+          that’s just the real me tbh,
+          means i’m comfy heree
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="music-text">
+    ♪ You Give Me Something — Jamiroquai
+  </div>
+
+<script>
+
+  // OPEN LETTER
+  function openLetter(){
+    document
+      .getElementById("envelope")
+      .classList.toggle("open");
+  }
+
+  // STARS
+  const stars = document.querySelector(".stars");
+
+  for(let i = 0; i < 120; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+  }
+
+</script>
+
+</body>
+</html>
